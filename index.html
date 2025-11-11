@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>CARD DESIGN EFFECT</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="img-bx">
+          <img class="card-img" src="img/img40.jpg" alt="AI Flower" />
+        </div>
+        <div class="content">
+          <h3>Ai Flower <br /><span>1 Hour ago</span></h3>
+          <p>
+            Radiant AI blossom — where algorithms weave color into petals and
+            code hums like sunlight. This tiny bloom holds a little miracle of
+            computation: unexpected, delicate, and powered by curiosity. Let it
+            remind you that creativity can be scripted and still feel like
+            magic.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="img-bx">
+          <img class="card-img" src="img/img41.jpg" alt="Natural Flower" />
+        </div>
+        <div class="content">
+          <h3>Natural Flower <br /><span>3 Hour ago</span></h3>
+          <p>
+            Anatomy: a typical flower has petals (attract pollinators), sepals
+            (protect the bud), stamens (male parts that make pollen), and
+            pistils/carpels (female parts that house ovules).
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="img-bx">
+          <img class="card-img" src="img/img42.jpg" alt="Buzz Pollination" />
+        </div>
+        <div class="content">
+          <h3>Buzz-Pollination <br /><span>5 Hour ago</span></h3>
+          <p>
+            Some flowers (and crops like tomatoes) keep their pollen locked
+            until bees vibrate their flight muscles at the right frequency — the
+            bee’s buzz literally shakes the pollen out.
+          </p>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Enable tap-to-toggle reveal for touch / small screens while preserving hover on desktop
+      document.addEventListener("DOMContentLoaded", function () {
+        const mq = window.matchMedia("(max-width: 600px)");
+        const isTouch =
+          "ontouchstart" in window || navigator.maxTouchPoints > 0;
+        if (mq.matches || isTouch) {
+          document.querySelectorAll(".card").forEach((card) => {
+            card.addEventListener("click", function (e) {
+              // toggle active state on the tapped card and collapse others
+              const currentlyActive = this.classList.contains("active");
+              document
+                .querySelectorAll(".card")
+                .forEach((c) => c.classList.remove("active"));
+              if (!currentlyActive) this.classList.add("active");
+            });
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
